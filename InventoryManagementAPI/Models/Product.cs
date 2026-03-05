@@ -1,0 +1,19 @@
+﻿using System;
+using System.Collections.Generic;
+
+namespace InventoryManagementAPI.Models;
+
+public partial class Product
+{
+    public int ProductId { get; set; }
+
+    public string ProductName { get; set; } = null!;
+
+    public string? Category { get; set; }
+
+    public int Price { get; set; }
+
+    public int Quantity { get; set; }
+
+    public virtual ICollection<StockTransaction> StockTransactions { get; set; } = new List<StockTransaction>();
+}

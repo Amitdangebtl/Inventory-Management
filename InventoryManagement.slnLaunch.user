@@ -1,0 +1,19 @@
+[
+  {
+    "Name": "New Profile",
+    "Projects": [
+      {
+        "Path": "InventoryManagementAPI\\InventoryManagementAPI.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "UI_InventoryManagement\\UI_InventoryManagement.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "UIInventoryManagement\\UIInventoryManagement.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

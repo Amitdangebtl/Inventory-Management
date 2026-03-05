@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36408.4
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "InventoryManagementAPI", "InventoryManagementAPI\InventoryManagementAPI.csproj", "{F4489AD7-EC14-4223-96ED-9DD59CADDB82}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UIInventoryManagement", "UIInventoryManagement\UIInventoryManagement.csproj", "{4F6CC0C5-8CC7-4780-90FC-42F4CB546228}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{F4489AD7-EC14-4223-96ED-9DD59CADDB82}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F4489AD7-EC14-4223-96ED-9DD59CADDB82}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F4489AD7-EC14-4223-96ED-9DD59CADDB82}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F4489AD7-EC14-4223-96ED-9DD59CADDB82}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4F6CC0C5-8CC7-4780-90FC-42F4CB546228}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4F6CC0C5-8CC7-4780-90FC-42F4CB546228}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4F6CC0C5-8CC7-4780-90FC-42F4CB546228}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4F6CC0C5-8CC7-4780-90FC-42F4CB546228}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {E9571897-58BC-4C61-8D22-BBF7329B9FB6}
+	EndGlobalSection
+EndGlobal

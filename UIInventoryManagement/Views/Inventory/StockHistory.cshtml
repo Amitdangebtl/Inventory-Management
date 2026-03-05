@@ -1,0 +1,63 @@
+﻿@{
+    ViewData["Title"] = "Stock History";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5" style="max-width:700px;">
+    <h2 class="text-center mb-4">📜 Product Stock History</h2>
+
+    <!-- Form to enter Product ID -->
+    <form method="post" action="/InventoryMVC/GetStockHistory" class="card p-3 shadow rounded-3 mb-4">
+        <div class="row g-2">
+            <div class="col-md-9">
+                <input name="productId" type="number" class="form-control" required min="1"
+                       placeholder="Enter Product ID to see history..." />
+            </div>
+            <div class="col-md-3">
+                <button type="submit" class="btn btn-primary w-100">Show History</button>
+            </div>
+        </div>
+    </form>
+
+    <!-- Show table only if data exists -->
+    @if (ViewBag.Json != null)
+    {
+        <div class="card p-3 shadow rounded-3">
+            <h5 class="mb-3">History Result:</h5>
+
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Transaction ID</th>
+                            <th>Product Name</th>
+                            <th>Change Quantity</th>
+                            <th>Type</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <script>
+            // Parse JSON and insert into table without foreach
+            var data = JSON.parse('@Html.Raw(ViewBag.Json)');
+            var i = 0;
+            var row = "";
+            while(i < data.length)
+            {
+                row += "<tr>";
+                row += "<td>" + data[i].transactionId + "</td>";
+                row += "<td>" + data[i].product + "</td>";
+                row += "<td>" + data[i].changeQuantity + "</td>";
+                row += "<td>" + data[i].transactionType + "</td>";
+                row += "<td>" + data[i].transactionDate + "</td>";
+                row += "</tr>";
+                i++;
+            }
+            document.getElementById("tbody").innerHTML = row;
+        </script>
+    }
+</div>

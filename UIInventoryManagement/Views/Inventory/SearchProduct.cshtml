@@ -1,0 +1,63 @@
+﻿@{
+    ViewData["Title"] = "Search Product";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5" style="max-width:800px;">
+    <h2 class="text-center mb-4">🔍 Search Product</h2>
+
+    <!-- Search Form -->
+    <form method="post" action="/InventoryMVC/SearchProduct" class="card p-3 shadow rounded-3 mb-4">
+        <div class="row g-2">
+            <div class="col-md-9">
+                <input name="name" class="form-control" required
+                       placeholder="Enter product name to search..." />
+            </div>
+            <div class="col-md-3">
+                <button type="submit" class="btn btn-primary w-100">Search</button>
+            </div>
+        </div>
+    </form>
+
+    <!-- Result Table -->
+    @if (ViewBag.Json != null)
+    {
+        <div class="card p-3 shadow rounded-3">
+            <h5 class="mb-3">Search Result:</h5>
+
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Product ID</th>
+                            <th>Product Name</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Stock</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <script>
+            // Parse JSON and insert into table without foreach
+            var data = JSON.parse('@Html.Raw(ViewBag.Json)');
+            var i = 0;
+            var row = "";
+            while(i < data.length)
+            {
+                row += "<tr>";
+                row += "<td>" + data[i].productId + "</td>";
+                row += "<td>" + data[i].productName + "</td>";
+                row += "<td>" + data[i].category + "</td>";
+                row += "<td>" + data[i].price + "</td>";
+                row += "<td>" + data[i].quantity + "</td>";
+                row += "</tr>";
+                i++;
+            }
+            document.getElementById("tbody").innerHTML = row;
+        </script>
+    }
+</div>

@@ -1,0 +1,75 @@
+﻿@model UIInventoryManagement.Models.Product
+
+@{
+    ViewData["Title"] = "Add Product";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- Page Header -->
+<div class="page-header text-white text-center py-3 mb-4 rounded shadow-sm">
+    <h2 class="fw-bold mb-0">Add Product</h2>
+</div>
+
+<div class="container d-flex justify-content-center">
+    <div style="width:100%; max-width:420px;">
+
+        @if (ViewBag.Msg != null)
+        {
+            <div class="alert alert-success text-center fw-medium">@ViewBag.Msg</div>
+        }
+
+        <form method="post" asp-controller="InventoryMVC" asp-action="AddProduct"
+              class="card border-0 shadow-lg p-4 rounded-4">
+
+            <!-- Product Name -->
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Product Name</label>
+                <input asp-for="ProductName" class="form-control" required minlength="3" placeholder="Enter product name" />
+                <span asp-validation-for="ProductName" class="text-danger small"></span>
+            </div>
+
+            <!-- Category -->
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Category</label>
+                <input asp-for="Category" class="form-control" required placeholder="Enter category (ex: Electronics)" />
+                <span asp-validation-for="Category" class="text-danger small"></span>
+            </div>
+
+            <!-- Price -->
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Price (₹)</label>
+                <input asp-for="Price" type="number" class="form-control" required min="1" placeholder="Enter price" />
+                <span asp-validation-for="Price" class="text-danger small"></span>
+            </div>
+
+            <!-- Quantity -->
+            <div class="mb-4">
+                <label class="form-label fw-semibold">Quantity</label>
+                <input asp-for="Quantity" type="number" class="form-control" required min="1" placeholder="Enter stock quantity" />
+                <span asp-validation-for="Quantity" class="text-danger small"></span>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="btn btn-primary w-100 fw-medium py-2">Add Product</button>
+
+        </form>
+    </div>
+</div>
+
+<!-- Styling -->
+<style>
+    .page-header {
+        background: linear-gradient(135deg, #0d6efd, #4b79f7);
+        border-radius: 10px;
+    }
+
+    .form-control {
+        border-radius: 8px;
+        padding: 10px;
+    }
+
+    .btn-primary {
+        border-radius: 8px;
+        font-size: 1rem;
+    }
+</style>

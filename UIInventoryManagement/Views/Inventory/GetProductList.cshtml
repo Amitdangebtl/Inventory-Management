@@ -1,0 +1,69 @@
+﻿@model List<UIInventoryManagement.Models.Product>
+
+<div class="container mt-5">
+    <h2 class="text-center fw-bold mb-4">Product Inventory</h2>
+
+    <div class="card border-0 shadow-lg p-4 rounded-4">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle text-center">
+                <thead class="table-light border-bottom">
+                    <tr>
+                        <th class="py-3">Product ID</th>
+                        <th class="py-3">Name</th>
+                        <th class="py-3">Category</th>
+                        <th class="py-3">Price (₹)</th>
+                        <th class="py-3">Stock Qty</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @if (Model != null && Model.Count > 0)
+                    {
+                        for (int i = 0; i < Model.Count; i++)
+                        {
+                            <tr class="border-bottom">
+                                <td class="py-3">@Model[i].ProductId</td>
+                                <td class="fw-medium py-3">@Model[i].ProductName</td>
+                                <td class="text-capitalize py-3">@Model[i].Category</td>
+                                <td class="text-success fw-semibold py-3">₹@Model[i].Price</td>
+                                <td class="fw-semibold text-primary py-3">@Model[i].Quantity</td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="5" class="text-danger fw-semibold py-4">No Products Available</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<style>
+    h2 {
+        font-size: 1.8rem;
+        color: #0d6efd;
+    }
+
+    .card {
+        background: #ffffff;
+        border-radius: 16px;
+    }
+
+    table {
+        font-size: 1rem;
+    }
+
+    th {
+        font-weight: 600;
+        color: #333;
+    }
+
+    tr:hover {
+        transform: scale(1.01);
+        transition: 0.2s;
+    }
+</style>

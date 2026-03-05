@@ -1,0 +1,102 @@
+﻿@model UIInventoryManagement.Models.Product
+
+@{
+    ViewData["Title"] = "Update Product";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5 d-flex justify-content-center">
+    <div style="width:100%; max-width:420px;">
+
+        <!-- Back Button -->
+        <div class="mb-3">
+            <a asp-controller="InventoryMVC" asp-action="Dashboard" class="btn shadow-sm"
+               style="background:#0A1F44; color:white; padding:7px 16px; border-radius:8px; font-weight:600;">
+                ← Back to Dashboard
+            </a>
+        </div>
+
+        <h2 class="text-center fw-bold mb-4" style="color:#112D6B;">Update Product</h2>
+
+        <div class="card p-4 shadow-lg border-0 rounded-4" style="background:rgba(17,45,107,0.04);">
+            <form method="post" asp-controller="InventoryMVC" asp-action="UpdateProduct">
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Product ID</label>
+                    <input asp-for="ProductId" type="number" class="form-control rounded-3 p-2"
+                           required oninput="loadProduct(this.value)" />
+                    <span asp-validation-for="ProductId" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Product Name</label>
+                    <input asp-for="ProductName" id="pName" class="form-control rounded-3 p-2" required />
+                    <span asp-validation-for="ProductName" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Category</label>
+                    <input asp-for="Category" id="pCategory" class="form-control rounded-3 p-2" required />
+                    <span asp-validation-for="Category" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Price (₹)</label>
+                    <input asp-for="Price" type="number" id="pPrice" class="form-control rounded-3 p-2" required min="1" />
+                    <span asp-validation-for="Price" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">Quantity</label>
+                    <input asp-for="Quantity" type="number" id="pQty" class="form-control rounded-3 p-2" required min="1" />
+                    <span asp-validation-for="Quantity" class="text-danger small"></span>
+                </div>
+
+                <button type="submit" class="btn w-100 shadow-sm"
+                        style="background:linear-gradient(90deg,#0A1F44,#112D6B); color:white; padding:10px; border-radius:10px; font-size:16px; font-weight:700;">
+                    Update Product
+                </button>
+
+                @if (ViewBag.Msg != null)
+                {
+                    <div class="alert alert-info text-center mt-3">@ViewBag.Msg</div>
+                }
+
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Fetch product details for autofill -->
+<script>
+    async function loadProduct(id) {
+        if (!id) return;
+        try {
+            let r = await fetch("https://localhost:7200/api/InventoryManagement/GetProductList");
+            let d = await r.json();
+
+            for (let i = 0; i < d.length; i++) {
+                if (d[i].productId == id) {
+                    document.getElementById("pName").value = d[i].productName;
+                    document.getElementById("pCategory").value = d[i].category;
+                    document.getElementById("pPrice").value = d[i].price;
+                    document.getElementById("pQty").value = d[i].quantity;
+                    return;
+                }
+            }
+        } catch (err) {
+            console.log("Load error →", err);
+        }
+    }
+</script>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+
+<style>
+    .form-control:focus {
+        box-shadow: 0 0 6px rgba(17,45,107,0.3);
+        border-color: #112D6B;
+    }
+</style>
